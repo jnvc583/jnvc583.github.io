@@ -80,7 +80,7 @@
         a.href = obj.path || '#';
         var t = obj.title || obj.path || '';
         a.textContent = (isPrev ? '« 上一篇：' : '下一篇：') + t;
-        a.className = 'btn prevnext-btn';
+        a.className = 'prevnext-btn';
         return a;
       }
 
