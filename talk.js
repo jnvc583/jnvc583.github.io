@@ -149,10 +149,27 @@
 
         var comments = loadLocal();
 
+        function renderComments(data, preserveLocalOnEmpty){
+            if(!Array.isArray(data)){
+                throw new Error('Comments response must be an array.');
+            }
+            if(preserveLocalOnEmpty && data.length === 0 && comments.length > 0){
+                return;
+            }
+            comments = data;
+            list.innerHTML = comments.map(function(c, i){ return renderComment(c, i); }).join('');
+        }
+
         function renderComment(c, idx){
             var name = escapeHtml(c.name || '匿名');
             var time = new Date(c.t).toLocaleString();
             var body = sanitizeHtml(c.text);
+            var i8 = '';
+            if(c.name == '陈皮糖'){
+                i8 = 'cpt';
+            } else if (c.name == '秋溺') {
+                i8 = 'qn';
+            }
             var delHtml = '';
             try{
                 // When using Supabase, do not show delete UI by default to avoid allowing anonymous deletes.
@@ -161,7 +178,7 @@
                     delHtml = '<span class="del" data-i="'+idx+'">删除</span>';
                 }
             }catch(e){ /* ignore */ }
-            return '<div class="comment" data-i="'+idx+'">'
+            return '<div class="comment '+i8+'" data-i="'+idx+'">'
                 +'<div class="meta">'+name+' · '+time + (delHtml ? delHtml : '') +'</div>'
                 +'<div class="body">'+body+'</div>'
                 +'</div>';
@@ -184,8 +201,19 @@
         var list = document.getElementById('talk-list');
 
         // Backend API helpers (custom backend)
+        function parseCommentsResponse(response){
+            if(!response.ok){
+                throw new Error('Comments request failed with status ' + response.status + '.');
+            }
+            return response.json().then(function(data){
+                if(!Array.isArray(data)){
+                    throw new Error('Comments response must be an array.');
+                }
+                return data;
+            });
+        }
         function apiGet(){
-            return fetch(window.COMMENTS_API + '/comments?path=' + encodeURIComponent(location.pathname)).then(function(r){ return r.json(); });
+            return fetch(window.COMMENTS_API + '/comments?path=' + encodeURIComponent(location.pathname)).then(parseCommentsResponse);
         }
         function apiPost(payload){
             return fetch(window.COMMENTS_API + '/comments', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){ return r.json(); });
@@ -200,7 +228,7 @@
         function supabaseHeaders(){ return { 'apikey': window.SUPABASE_KEY, 'Authorization': 'Bearer ' + window.SUPABASE_KEY, 'Content-Type':'application/json' }; }
         function apiGetSupabase(){
             var url = window.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/comments?path=eq.' + encodeURIComponent(location.pathname) + '&select=*';
-            return fetch(url, { headers: supabaseHeaders() }).then(function(r){ return r.json(); });
+            return fetch(url, { headers: supabaseHeaders() }).then(parseCommentsResponse);
         }
         function apiPostSupabase(payload){
             var url = window.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/comments';
@@ -212,9 +240,9 @@
         }
 
         // If Supabase configured, load from Supabase; else if backend configured, load from backend and render
-        if(useSupabase()){ apiGetSupabase().then(function(data){ comments = Array.isArray(data)?data:[]; var s=''; comments.forEach(function(c,i){ s+=renderComment(c,i); }); list.innerHTML = s; }).catch(function(){ disableSupabase(); // network unavailable -> fallback localStorage
+        if(useSupabase()){ apiGetSupabase().then(function(data){ renderComments(data, true); }).catch(function(){ disableSupabase(); // network unavailable -> fallback localStorage
         }); }
-        else if(useBackend()){ apiGet().then(function(data){ comments = Array.isArray(data)?data:[]; var s=''; comments.forEach(function(c,i){ s+=renderComment(c,i); }); list.innerHTML = s; }).catch(function(){ /* ignore */ }); }
+        else if(useBackend()){ apiGet().then(function(data){ renderComments(data, true); }).catch(function(error){ console.warn('talk.js: Unable to load comments from backend; keeping local comments.', error); }); }
 
         form.addEventListener('submit', function(e){
             e.preventDefault();
@@ -233,7 +261,7 @@
             if (useSupabase()) {
                 apiPostSupabase({ path: location.pathname, id: c.id, name: c.name, text: c.text, t: c.t }).then(function (saved) {
                     return apiGetSupabase();
-                }).then(function (data) { comments = Array.isArray(data) ? data : []; var s = ''; comments.forEach(function (cc, i) { s += renderComment(cc, i); }); list.innerHTML = s; }).catch(function () {
+                }).then(function (data) { renderComments(data, false); }).catch(function () {
                     disableSupabase();
                     comments.push(c);
                     saveLocal(comments);
@@ -244,7 +272,7 @@
                 apiPost({ path: location.pathname, comment: c }).then(function (saved) {
                     // refresh list from server
                     return apiGet();
-                }).then(function (data) { comments = Array.isArray(data) ? data : []; var s = ''; comments.forEach(function (cc, i) { s += renderComment(cc, i); }); list.innerHTML = s; }).catch(function () { alert('发布失败（网络或服务器错误）'); });
+                }).then(function (data) { renderComments(data, false); }).catch(function () { alert('发布失败（网络或服务器错误）'); });
             } else {
                 comments.push(c);
                 saveLocal(comments);
@@ -264,7 +292,7 @@
                 if(useSupabase()){
                     var id = comments[i] && comments[i].id;
                     if(!id) return;
-                    apiDeleteSupabase(id).then(function(){ return apiGetSupabase(); }).then(function(data){ comments = Array.isArray(data)?data:[]; var s=''; comments.forEach(function(c, idx){ s += renderComment(c, idx); }); list.innerHTML = s; }).catch(function(){
+                    apiDeleteSupabase(id).then(function(){ return apiGetSupabase(); }).then(function(data){ renderComments(data, false); }).catch(function(){
                         disableSupabase();
                         comments.splice(i,1);
                         saveLocal(comments);
@@ -274,7 +302,7 @@
                 }else if(useBackend()){
                     var id = comments[i] && comments[i].id;
                     if(!id) return;
-                    apiDelete(id).then(function(){ return apiGet(); }).then(function(data){ comments = Array.isArray(data)?data:[]; var s=''; comments.forEach(function(c, idx){ s += renderComment(c, idx); }); list.innerHTML = s; }).catch(function(){ alert('删除失败'); });
+                    apiDelete(id).then(function(){ return apiGet(); }).then(function(data){ renderComments(data, false); }).catch(function(){ alert('删除失败'); });
                 }else{
                     comments.splice(i,1);
                     saveLocal(comments);

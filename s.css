@@ -1,0 +1,450 @@
+:root {
+    --text-color: rgb(40, 40, 40);
+    --classic-red-color: rgb(244, 36, 94);
+    --classic-orange-color: rgb(244, 136, 45);
+    --classic-yellow-color: rgb(250, 230, 0);
+    --classic-green-color: rgb(0, 175, 15);
+    --classic-grass-green: rgb(123, 219, 28);
+    --classic-cyan-color: rgb(0, 236, 208);
+    --classic-dark-cyan: rgb(0, 166, 138);
+}
+
+body {
+    margin: 0;
+    background: #dbf;
+}
+
+.root > hr {
+    display: none;
+}
+
+hr {
+    border-style: solid;
+    border-width: 0.25px;
+    border-color: #000;
+}
+
+* {
+    font-family: 'Cascadia Mono', '微软雅黑';
+    transition: all .7s;
+}
+
+*::selection {
+    background: rgb(126, 9, 204);
+    color: white;
+}
+
+p {
+    font-family: inherit;
+}
+
+.root {
+    position: absolute;
+    left: 0;
+    background: inherit;
+    width: 100%;
+    height: 5cqh;
+}
+.menu {
+    position: fixed;
+    width: 100%;
+    background-color: rgb(230, 230, 230);
+    box-shadow: 2px 0px 5px rgb(150, 150, 150);
+    z-index: 100;
+}
+
+.main {
+    position: relative;
+    top: 86px;
+    display: flex;
+    margin-bottom: 50px;
+    padding-left: 5%;
+}
+
+.content {
+    position: relative;
+    margin: 21px 21px 21px 0;
+    background-color: #fafafa;
+    padding: 30px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #ccc;
+    border-radius: 5px;
+    max-width: 800px;
+}
+
+.content * {
+    position: relative;
+    z-index: 20;
+}
+
+.content p + p {
+    margin-top: 10px;
+}
+
+.content img {
+    margin: 3px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #000;
+}
+
+o {
+    display: block;
+    text-indent: 2em;
+}
+
+.sticky {
+    padding: 10px;
+    transition: all 1s;
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(200, 200, 200);
+    border-radius: 10px;
+    position: sticky;
+    transition: all 1s;
+    background-color: rgb(250, 250, 250);
+}
+
+.sticky:hover {
+    box-shadow: 5px 5px 5px #88888888;
+}
+
+.red {
+    color: rgb(224, 36, 94);
+}
+
+.red::selection {
+    background-color: rgb(224, 36, 94);
+    color: white;
+}
+
+.orange {
+    color: orange;
+}
+
+.orange::selection {
+    background-color: orange;
+    color: white;
+}
+
+.yellow {
+    color: rgb(255, 230, 0);
+}
+
+.yellow::selection {
+    background-color: rgb(255, 251, 0);
+    color: black;
+}
+
+.lightgreen {
+    color: rgb(181, 230, 29);
+}
+
+.lightgreen::selection {
+    background-color: rgb(181, 230, 29);
+    color: black;
+}
+
+.green {
+    color: green;
+    text-decoration: none;
+}
+
+.green::selection {
+    background-color: green;
+    color: white;
+}
+
+.cyan {
+    color: rgb(0, 255, 191);
+    text-decoration: none;
+}
+
+.cyan::selection {
+    background-color: rgb(0, 255, 191);
+    color: black;
+}
+
+.lightblue {
+    color: rgb(29, 161, 242);
+    text-decoration: none;
+}
+
+.lightblue::selection {
+    background-color: rgb(29, 161, 242);
+    color: white;
+}
+
+.purple {
+    color: rgb(150, 50, 250);
+    text-decoration: none;
+}
+
+.purple::selection {
+    background-color: rgb(150, 50, 250);
+    color: white;
+}
+
+.pink {
+    color: #ff00bf;
+    text-decoration: none;
+}
+
+.pink::selection {
+    background-color: #ff00bf;
+    color: white;
+}
+
+.brown {
+    color: rgb(150, 75, 0);
+    text-decoration: none;
+}
+
+.brown::selection {
+    background-color: rgb(150, 75, 0);
+    color: white;
+}
+
+.lightgray2 {
+    color: #555;
+    text-decoration: none;
+}
+
+.lightgray2::selection {
+    background-color: #555;
+    color: white;
+}
+
+header {
+    font-size: 150%;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #00ffbf;
+}
+
+header::selection {
+    background-color: #00ffbf;
+    color: black;
+}
+
+.colourful {
+    display: inline-block;
+    padding: 2px 6px;
+    background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.colourful::selection {
+    background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    color: black;
+}
+
+.lightgray,
+i,
+.fangshi a {
+    color: inherit;
+}
+
+.stickybox {
+    position: sticky;
+    margin: 0 4%;
+    margin-top: 21.44px;
+    transition: all 1s;
+    height: auto;
+}
+
+.fangshi ul {
+    list-style-type: none;
+}
+
+.projects,
+.posts,
+.diary {
+    margin-top: 21.44px;
+    transition: all 1s;
+}
+
+a {
+    color: var(--text-color);
+}
+
+.menu {
+    padding: 22px;
+    color: rgb(181, 230, 29);
+}
+
+h1 {
+    margin: 0;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.content p {
+    text-indent: 2em;
+    margin: 0;
+    font-size: larger;
+}
+
+.list {
+    margin-top: 50px;
+}
+
+.diary table,
+.diary th,
+.diary td {
+    border-style: solid;
+    border-width: 1px;
+    margin: 20px 0;
+    border-spacing: 0;
+}
+
+a button {
+    background: #59bf3f;
+    font-family: inherit;
+    display: inline-block;
+    min-width: 8em;
+    min-height: 2.6em;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid #c0c0c0;
+    border-radius: 5px;
+    z-index: 1;
+    font-size: 17px;
+    font-weight: 500;
+    color: white;
+}
+
+a button:hover {
+    background-color: rgb(0, 151, 0);
+}
+
+.smallavt {
+    margin: 0;
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border-style: solid;
+    border-color: rgb(200, 200, 200);
+    border-width: 1px;
+    overflow: hidden;
+}
+
+.smallavt img {
+    margin: 0;
+}
+
+.llg {
+    color: rgb(250, 250, 250);
+}
+
+z {
+    font-size: 16px;
+    display: block;
+}
+
+span {
+    color: orange;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+span::selection {
+    background-color: orange;
+    color: white;
+}
+
+.list li {
+    margin-bottom: 30px;
+}
+
+p.kttext {
+    font-family: '楷体';
+    font-size: 18px;
+    text-indent: 0;
+}
+
+.highbox {
+    background-color: rgb(173, 173, 173);
+    margin-bottom: 20px;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+tr.csp {
+    background-color: #eef;
+}
+
+tr.dsp {
+    background-color: #fdd;
+}
+
+tr.esp {
+    background-color: #85dcff;
+}
+
+tr.fsp {
+    background-color: rgb(127, 127, 127);
+    color: #000;
+}
+
+tr.hsp {
+    background-color: red;
+    color: white;
+}
+
+tr.hsp * {
+    color: white;
+}
+
+.yobox {
+    padding: 8px;
+    border-style: solid;
+    border-color: rgb(244, 136, 45);
+    border-width: 1px;
+    border-radius: 5px;
+    background-color: rgb(255, 251, 0);
+    font-family: '楷体';
+    font-size: large;
+}
+
+.ljbox {
+    padding: 8px;
+    border-style: solid;
+    border-color: rgb(215, 205, 190);
+    border-width: 1px;
+    border-radius: 5px;
+    background-color: rgb(255, 245, 230);
+    font-family: '楷体';
+    font-size: large;
+}
+
+.lgbox {
+    padding: 8px;
+    border-style: solid;
+    border-color: rgb(141, 190, 0);
+    border-width: 1px;
+    border-radius: 5px;
+    background-color: rgb(181, 230, 29);
+    font-family: '楷体';
+    font-size: large;
+}
+
+.sbbox {
+    padding: 8px;
+    border-style: solid;
+    border-color: rgb(29, 161, 242);
+    border-width: 1px;
+    border-radius: 5px;
+    background-color: rgb(89, 221, 255);
+    font-family: '楷体';
+    font-size: large;
+}
